@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu ENEM 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#222}
+header{background:#087f3f;color:white;padding:20px 16px;text-align:center}
+header h1{margin:0 0 6px;font-size:25px} 
+header p{margin:0;opacity:.9}
+
+/* Navegação fixa no topo */
+nav{display:flex;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+nav button{
+    flex:1;
+    border:0;
+    background:white;
+    padding:14px 8px;
+    font-weight:bold;
+    color:#555;
+    font-size:14px;
+    cursor:pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Estado ativo com fundo verde em destaque */
+nav button.active{
+    background:#087f3f;
+    color:white;
+}
+
+.page{display:none;max-width:900px;margin:auto;padding:18px 12px 40px}
+.page.active{display:block}
+.card{background:white;border-radius:15px;padding:18px;margin-bottom:14px;box-shadow:0 2px 9px #00000010}
+h2{color:#087f3f;margin:0 0 15px}
+h3{margin:17px 0 8px}
+.day{border:2px solid #e5e8eb;border-radius:13px;padding:14px;margin:10px 0;cursor:pointer;transition:.15s}
+.day:hover{border-color:#087f3f;background:#f8fffb}
+.day strong{display:block;font-size:17px}
+.day span{display:block;color:#555;margin-top:5px}
+.badge{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:20px;background:#e8f6ee;color:#087f3f;font-size:12px;font-weight:bold}
+.progress{background:#e5e5e5;height:10px;border-radius:10px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:#087f3f;width:0;transition:.2s}
+label{display:flex;gap:10px;padding:9px 4px;border-bottom:1px solid #eee;cursor:pointer;line-height:1.35}
+label:last-child{border:0}
+input{width:20px;height:20px;accent-color:#087f3f;flex:none}
+input:checked+span{text-decoration:line-through;color:#888}
+button.action{border:0;border-radius:9px;background:#087f3f;color:#fff;padding:10px 13px;font-weight:bold;cursor:pointer;margin:4px}
+.small{font-size:13px;color:#666}
+.back{background:#eef8f2;color:#087f3f}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 Meu ENEM 2026</h1>
+<p>Cronograma + Checklist de estudos</p>
+</header>
+
+<nav>
+<button id="tabCrono" class="active" onclick="showPage('cronograma')">📅 Cronograma</button>
+<button id="tabCheck" onclick="showPage('checklist')">✅ Checklist</button>
+</nav>
+
+<section id="cronograma" class="page active">
+<div class="card">
+<h2>📅 Meu Cronograma Semanal</h2>
+<p class="small">Toque em um dia para abrir diretamente os conteúdos relacionados no checklist.</p>
+
+<div class="day" onclick="openChecklist('segunda')"><strong>Segunda</strong><span>Ciências da Natureza — Física e Química • 2h</span><b class="badge">Abrir conteúdos →</b></div>
+<div class="day" onclick="openChecklist('terca')"><strong>Terça</strong><span>Ciências Humanas — História e Geografia • 2h</span><b class="badge">Abrir conteúdos →</b></div>
+<div class="day" onclick="openChecklist('quarta')"><strong>Quarta</strong><span>Linguagens — Português, Literatura e Redação • 2h</span><b class="badge">Abrir conteúdos →</b></div>
+<div class="day" onclick="openChecklist('quinta')"><strong>Quinta</strong><span>Matemática • 2h</span><b class="badge">Abrir conteúdos →</b></div>
+<div class="day" onclick="openChecklist('sexta')"><strong>Sexta</strong><span>Biologia • 2h</span><b class="badge">Abrir conteúdos →</b></div>
+<div class="day" onclick="openChecklist('sabado')"><strong>Sábado</strong><span>Simulados e redação • 3h</span><b class="badge">Abrir conteúdos →</b></div>
+<div class="day" onclick="openChecklist('domingo')"><strong>Domingo</strong><span>Revisão leve ou descanso • 1–2h</span><b class="badge">Abrir conteúdos →</b></div>
+</div>
+
+<div class="card">
+<h2>📊 Meu progresso</h2>
+<div><b><span id="doneTop">0</span> conteúdos concluídos</b> de <span id="totalTop">0</span></div>
+<div class="progress"><div id="fillTop" class="fill"></div></div>
+<p id="pctTop" class="small">0%</p>
+<button class="action" onclick="showPage('checklist')">Ir para o checklist →</button>
+</div>
+</section>
+
+<section id="checklist" class="page">
+<div class="card">
+<h2>✅ Checklist de Estudos</h2>
+<p class="small">Marque cada conteúdo quando terminar. O progresso fica salvo no navegador.</p>
+<div><b><span id="done">0</span></b> de <span id="total">0</span> concluídos — <b><span id="pct">0</span>%</b></div>
+<div class="progress"><div id="fill"></div></div>
+<button class="action" onclick="showPage('cronograma')">← Voltar ao cronograma</button>
+<button class="action" onclick="markAll(false)">Desmarcar tudo</button>
+</div>
+
+<div id="natureza" class="card">
+<h2>🧪 Ciências da Natureza</h2>
+<h3>⚙️ Física</h3>
+<div class="items">
+<label><input type="checkbox" data-day="segunda"><span>Mecânica: movimento, leis de Newton, trabalho, energia.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Termodinâmica: calor, temperatura, mudanças de estado.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Óptica: reflexão, refração, espelhos, lentes.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Eletricidade: corrente, resistência, circuitos.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Ondulatória: propriedades das ondas, som, luz.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Física Moderna: física quântica, relatividade.</span></label>
+</div>
+<h3>🧪 Química</h3><div class="items">
+<label><input type="checkbox" data-day="segunda"><span>Química Geral: estrutura atômica, tabela periódica, ligações.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Química Orgânica: funções, reações, polímeros.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Química Inorgânica: ácidos, bases, sais, equilíbrio.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Química Ambiental: poluentes, ciclos biogeoquímicos.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Estequiometria: cálculos químicos, mol, concentração.</span></label>
+<label><input type="checkbox" data-day="segunda"><span>Termoquímica: reações endotérmicas e exotérmicas.</span></label>
+</div>
+</div>
+
+<div id="humanas" class="card">
+<h2>🌎 Ciências Humanas</h2><h3>🏛️ História</h3><div class="items">
+<label><input type="checkbox" data-day="terca"><span>História Geral: antiguidade, idade média, revoluções.</span></label>
+<label><input type="checkbox" data-day="terca"><span>História do Brasil: colonização, império, república.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Movimentos Sociais: feminismo, movimentos negros.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Globalização: causas e efeitos.</span></label>
+<label><input type="checkbox" data-day="terca"><span>História Contemporânea: guerras mundiais, Guerra Fria.</span></label>
+</div>
+<h3>🗺️ Geografia</h3><div class="items">
+<label><input type="checkbox" data-day="terca"><span>Geografia Física: clima, relevo, vegetação.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Geografia Humana: urbanização, migrações.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Geopolítica: blocos econômicos, globalização.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Sustentabilidade: recursos naturais, ODS.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Cartografia: mapas, escalas.</span></label>
+<label><input type="checkbox" data-day="terca"><span>Brasil: regiões e economia.</span></label>
+</div></div>
+
+<div id="linguagens" class="card">
+<h2>📖 Linguagens</h2><h3>Português</h3><div class="items">
+<label><input type="checkbox" data-day="quarta"><span>Gramática: ortografia, sintaxe, concordância.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Interpretação: textos verbais e não verbais.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Literatura: movimentos literários brasileiros.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Gêneros textuais: narrativo, dissertativo-argumentativo.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Figuras de linguagem: metáfora, ironia.</span></label>
+</div>
+<h3>✍️ Redação</h3><div class="items">
+<label><input type="checkbox" data-day="quarta"><span>Estrutura: introdução, desenvolvimento, conclusão.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Coerência e coesão.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Argumentação e proposta de intervenção.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Temas atuais: meio ambiente, saúde, educação.</span></label>
+</div>
+<h3>Inglês e Espanhol</h3><div class="items">
+<label><input type="checkbox" data-day="quarta"><span>Interpretação de textos.</span></label>
+<label><input type="checkbox" data-day="quarta"><span>Gramática básica.</span></label>
+</div></div>
+
+<div id="matematica" class="card">
+<h2>📐 Matemática</h2><div class="items">
+<label><input type="checkbox" data-day="quinta"><span>Aritmética: porcentagem, regra de três.</span></label>
+<label><input type="checkbox" data-day="quinta"><span>Álgebra: equações de 1º e 2º grau, sistemas.</span></label>
+<label><input type="checkbox" data-day="quinta"><span>Geometria: área, volume, ângulos.</span></label>
+<label><input type="checkbox" data-day="quinta"><span>Funções: afim, quadrática, exponencial.</span></label>
+<label><input type="checkbox" data-day="quinta"><span>Estatística e Probabilidade.</span></label>
+<label><input type="checkbox" data-day="quinta"><span>Matemática financeira: juros simples e compostos.</span></label>
+</div></div>
+
+<div id="biologia" class="card">
+<h2>🧬 Biologia</h2><div class="items">
+<label><input type="checkbox" data-day="sexta"><span>Citologia: células, organelas.</span></label>
+<label><input type="checkbox" data-day="sexta"><span>Genética: leis de Mendel, biotecnologia.</span></label>
+<label><input type="checkbox" data-day="sexta"><span>Ecologia: cadeias alimentares, sustentabilidade.</span></label>
+<label><input type="checkbox" data-day="sexta"><span>Fisiologia Humana: sistemas do corpo humano.</span></label>
+<label><input type="checkbox" data-day="sexta"><span>Evolução: seleção natural.</span></label>
+<label><input type="checkbox" data-day="sexta"><span>Microbiologia: vírus, bactérias.</span></label>
+<label><input type="checkbox" data-day="sexta"><span>Botânica: fotossíntese, tecidos vegetais.</span></label>
+</div></div>
+
+<div id="fimsemana" class="card">
+<h2>📝 Sábado e Domingo</h2><div class="items">
+<label><input type="checkbox" data-day="sabado"><span>Fazer simulado completo.</span></label>
+<label><input type="checkbox" data-day="sabado"><span>Corrigir o simulado e analisar os erros.</span></label>
+<label><input type="checkbox" data-day="sabado"><span>Praticar redação.</span></label>
+<label><input type="checkbox" data-day="domingo"><span>Revisar conteúdos estudados durante a semana.</span></label>
+<label><input type="checkbox" data-day="domingo"><span>Revisão leve ou descanso.</span></label>
+</div></div>
+</section>
+
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+document.getElementById('total').textContent=boxes.length;
+document.getElementById('totalTop').textContent=boxes.length;
+boxes.forEach((b,i)=>{
+ b.checked=localStorage.getItem('enem26_'+i)==='1';
+ b.addEventListener('change',()=>{localStorage.setItem('enem26_'+i,b.checked?'1':'0');update()});
+});
+function update(){
+ let d=boxes.filter(x=>x.checked).length,p=boxes.length?Math.round(d/boxes.length*100):0;
+ ['done','doneTop'].forEach(id=>document.getElementById(id).textContent=d);
+ ['pct','pctTop'].forEach(id=>document.getElementById(id).textContent=p);
+ document.getElementById('fill').style.width=p+'%';document.getElementById('fillTop').style.width=p+'%';
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('tabCrono').classList.toggle('active',id==='cronograma');
+ document.getElementById('tabCheck').classList.toggle('active',id==='checklist');
+ window.scrollTo(0,0);
+}
+function openChecklist(day){
+ showPage('checklist');
+ const first=document.querySelector('input[data-day="'+day+'"]');
+ if(first){first.scrollIntoView({behavior:'smooth',block:'center'});first.parentElement.style.background='#fff8d9';setTimeout(()=>first.parentElement.style.background='',1200)}
+}
+function markAll(v){
+ boxes.forEach((b,i)=>{b.checked=v;localStorage.setItem('enem26_'+i,v?'1':'0')});update();
+}
+update();
+</script>
+</body>
+</html>
